@@ -1,0 +1,20 @@
+{
+    "name": "Fashion Log",
+    "short_name": "コーデ記録",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#ffffff",
+    "icons": [
+      {
+        "src": "56a12ff8-b080-48e2-ab94-3d665b5a5a42.png",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+      {
+        "src": "56a12ff8-b080-48e2-ab94-3d665b5a5a42.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      }
+    ]
+  }
