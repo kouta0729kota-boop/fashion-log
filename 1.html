@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff8fa" />
+  <title>OOTD Diary - College Lookbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk-bg: #f3e8ee;
+      --bezel: #221d24;
+      --bezel-edge: #3c3340;
+      --phone-bg: #fff9fb;
+      --card: #ffffff;
+      --ink: #352c33;
+      --muted: #8c7d88;
+      --accent: #e06d88;
+      --accent-dark: #c9526f;
+      --accent-soft: #ffeaf0;
+      --lavender-soft: #f4efff;
+      --border: #f1dfe7;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Zen Maru Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top left, #fff3f8 0%, var(--desk-bg) 100%);
+      color: var(--ink);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 12px;
+    }
+
+    .font-serif {
+      font-family: "Shippori Mincho", Georgia, serif;
+    }
+
+    /* スマホ本体（外枠・ベゼル） */
+    .phone-device {
+      width: 393px;
+      height: 832px;
+      max-height: calc(100dvh - 32px);
+      background: var(--bezel);
+      border-radius: 52px;
+      padding: 13px;
+      position: relative;
+      box-shadow:
+        0 28px 65px rgba(68, 42, 58, 0.22),
+        0 0 0 2px var(--bezel-edge),
+        inset 0 0 0 2px #110e12;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-device::before {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: 150px;
+      width: 3px;
+      height: 92px;
+      background: #362e3a;
+      border-radius: 3px 0 0 3px;
+      box-shadow: 0 112px 0 #362e3a;
+    }
+
+    .phone-device::after {
+      content: "";
+      position: absolute;
+      right: -4px;
+      top: 190px;
+      width: 3px;
+      height: 76px;
+      background: #362e3a;
+      border-radius: 0 3px 3px 0;
+    }
+
+    .phone-screen {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      background: var(--phone-bg);
+      border-radius: 40px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ステータスバー＆ダイナミックアイランド */
+    .status-bar {
+      height: 44px;
+      padding: 10px 24px 0;
+      background: var(--phone-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      position: relative;
+      flex-shrink: 0;
+      z-index: 35;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      width: 106px;
+      height: 26px;
+      background: #171318;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+    }
+
+    .dynamic-island::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #384f7a 25%, #121724 75%);
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+    }
+
+    /* ヘッダー */
+    .app-header {
+      background: rgba(255, 249, 251, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .brand-sub {
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-weight: 700;
+      display: block;
+    }
+
+    .brand-title {
+      margin: 1px 0 0;
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #ffd6e2;
+    }
+
+    /* スクロール領域 */
+    .app-main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 14px 24px;
+      scrollbar-width: none;
+    }
+
+    .app-main::-webkit-scrollbar {
+      display: none;
+    }
+
+    section {
+      display: none;
+      animation: softFade 0.24s ease;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    @keyframes softFade {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 15px;
+      margin-bottom: 13px;
+      box-shadow: 0 6px 20px rgba(224, 109, 136, 0.05);
+    }
+
+    .section-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label.input-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    input[type="month"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 0.9rem;
+      background: #fffcfd;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(224, 109, 136, 0.12);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    /* 写真エリア */
+    .photo-box {
+      border: 1.5px dashed #f2c9d5;
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+      background: linear-gradient(180deg, #fff8fa 0%, #fdf4ff 100%);
+    }
+
+    .photo-btn {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e87993 0%, #d45b79 100%);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(212, 91, 121, 0.25);
+    }
+
+    .preview-img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 290px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-top: 11px;
+      display: none;
+    }
+
+    /* 予定クイックタグ＆アイテムチップ */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff9fb;
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.selected {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(224, 109, 136, 0.24);
+    }
+
+    /* お気に入りスイッチ */
+    .fav-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 15px;
+      border: 1px solid #ffd6e2;
+      background: var(--accent-soft);
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .fav-toggle input {
+      accent-color: var(--accent);
+      width: 18px;
+      height: 18px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #e5738e 0%, #c9526f 100%);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(201, 82, 111, 0.25);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    /* クローゼット一覧 */
+    .closet-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .closet-item:last-child {
+      border-bottom: none;
+    }
+
+    .cat-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      color: #6b548c;
+      margin-right: 6px;
+    }
+
+    .item-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .del-btn {
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 7px;
+      border-radius: 8px;
+    }
+
+    /* ランキング */
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .rank-row:last-child {
+      border-bottom: none;
+    }
+
+    .rank-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #ffd6e2;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    /* 雑誌風スタイルブックカード */
+    .magazine-banner {
+      background: linear-gradient(135deg, #fff1f6 0%, #f6efff 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .magazine-issue {
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      color: var(--accent-dark);
+      font-weight: 700;
+      display: block;
+    }
+
+    .magazine-heading {
+      margin: 2px 0 0;
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .look-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      margin-bottom: 15px;
+      box-shadow: 0 8px 24px rgba(224, 109, 136, 0.06);
+    }
+
+    .look-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      background: #fdf2f6;
+    }
+
+    .look-placeholder {
+      width: 100%;
+      height: 135px;
+      background: linear-gradient(135deg, #fff5f8 0%, #f7f2ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+    }
+
+    .look-content {
+      padding: 14px 16px 16px;
+    }
+
+    .look-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .look-date {
+      font-family: "Shippori Mincho", serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .heart-btn {
+      border: 1px solid var(--border);
+      background: #fff9fb;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .heart-btn.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: #ffc7d6;
+    }
+
+    .look-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin: 4px 0 10px;
+    }
+
+    .look-items {
+      font-size: 0.8rem;
+      color: var(--ink);
+      background: #fff7fa;
+      border: 1px solid #ffe4ec;
+      padding: 8px 11px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .look-memo {
+      margin: 0;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    /* ボトムナビ */
+    .bottom-area {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .bottom-nav {
+      height: 58px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .nav-btn {
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: inherit;
+    }
+
+    .nav-btn .nav-icon {
+      font-size: 1.12rem;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--accent-dark);
+    }
+
+    .home-indicator-wrap {
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .home-indicator {
+      width: 126px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--ink);
+      opacity: 0.2;
+    }
+
+    .toast {
+      position: absolute;
+      top: 102px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: var(--accent-dark);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 50;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(201, 82, 111, 0.28);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 0;
+        background: var(--phone-bg);
+      }
+      .phone-device {
+        width: 100%;
+        height: 100dvh;
+        max-height: none;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .phone-device::before,
+      .phone-device::after,
+      .status-bar,
+      .home-indicator-wrap {
+        display: none;
+      }
+      .phone-screen {
+        border-radius: 0;
+      }
+      .bottom-area {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-device">
+    <div class="phone-screen">
+      <div class="status-bar">
+        <span id="statusClock">9:41</span>
+        <div class="dynamic-island"></div>
+        <div class="status-icons">
+          <span>5G</span>
+          <span>100%</span>
+        </div>
+      </div>
+
+      <header class="app-header">
+        <div>
+          <span class="brand-sub">DAILY OOTD DIARY</span>
+          <h1 class="brand-title" id="headerTitle">今日のコーデ記録</h1>
+        </div>
+        <span class="badge-count" id="outfitCountBadge">0 コーデ</span>
+      </header>
+
+      <div id="toast" class="toast">保存しました ♡</div>
+
+      <main class="app-main" id="appMain">
+        <!-- 1. コーデ記録 -->
+        <section id="tab-record" class="active">
+          <form id="outfitForm" class="card">
+            <div class="field">
+              <div class="photo-box">
+                <label for="photoInput" class="photo-btn">♡ 全身コーデ写真を選ぶ・撮る</label>
+                <input type="file" id="photoInput" accept="image/*" style="display:none;" />
+                <div class="item-sub">自動リサイズしてキレイに保存します</div>
+                <img id="photoPreview" class="preview-img" alt="コーデ写真プレビュー" />
+              </div>
+            </div>
+
+            <div class="row-2 field">
+              <div>
+                <label class="input-label" for="outfitDate">日付</label>
+                <input type="date" id="outfitDate" required />
+              </div>
+              <div>
+                <label class="input-label" for="temp">気温（℃）</label>
+                <input type="number" id="temp" placeholder="18" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="input-label" for="weather">天気</label>
+              <select id="weather">
+                <option value="晴れ">☀️ 晴れ</option>
+                <option value="くもり">☁️ くもり</option>
+                <option value="雨">☔ 雨</option>
+                <option value="雪">❄️ 雪</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="input-label">予定（タップで入力・自由記入もOK）</label>
+              <div class="chip-wrap" style="margin-bottom:7px;" id="scheduleChips">
+                <button type="button" class="chip" data-sched="大学">🎓 大学</button>
+                <button type="button" class="chip" data-sched="バイト">💼 バイト</button>
+                <button type="button" class="chip" data-sched="カフェ">☕ カフェ</button>
+                <button type="button" class="chip" data-sched="お出かけ">🛍️ お出かけ</button>
+              </div>
+              <input type="text" id="schedule" placeholder="例：大学 / バイト / 推し活" />
+            </div>
+
+            <div class="field">
+              <label class="input-label">着たアイテムを選択</label>
+              <div id="itemPicker" class="chip-wrap"></div>
+            </div>
+
+            <div class="field">
+              <label class="input-label" for="memo">お気に入りポイント・メモ</label>
+              <textarea id="memo" rows="2" placeholder="リボンやシルエット、色合わせのお気に入りポイントなど"></textarea>
+            </div>
+
+            <div class="field">
+              <label class="fav-toggle">
+                <span>♡ お気に入りコーデに登録</span>
+                <input type="checkbox" id="isFav" />
+              </label>
+            </div>
+
+            <button type="submit" class="btn-primary">今日のコーデを記録する ♡</button>
+          </form>
+        </section>
+
+        <!-- 2. アイテム一覧 -->
+        <section id="tab-closet">
+          <form id="itemForm" class="card">
+            <span class="section-label">✦ NEW ITEM / クローゼットに追加</span>
+            <div class="row-2 field">
+              <div>
+                <label class="input-label" for="itemName">アイテム名</label>
+                <input type="text" id="itemName" placeholder="フリルカーディガン" required />
+              </div>
+              <div>
+                <label class="input-label" for="itemCategory">ジャンル</label>
+                <select id="itemCategory">
+                  <option value="トップス">トップス</option>
+                  <option value="ボトムス">ボトムス</option>
+                  <option value="アウター">アウター</option>
+                  <option value="シューズ">シューズ</option>
+                  <option value="小物">小物</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2 field">
+              <div>
+                <label class="input-label" for="itemBrand">ブランド</label>
+                <input type="text" id="itemBrand" placeholder="SNIDEL / GU など" />
+              </div>
+              <div>
+                <label class="input-label" for="itemColorSize">色・サイズ</label>
+                <input type="text" id="itemColorSize" placeholder="ピンク / FREE" />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">クローゼットに追加</button>
+          </form>
+
+          <div class="card">
+            <div class="field">
+              <label class="input-label" for="filterCategory">ジャンルで絞り込み</label>
+              <select id="filterCategory">
+                <option value="すべて">すべて表示</option>
+                <option value="トップス">トップス</option>
+                <option value="ボトムス">ボトムス</option>
+                <option value="アウター">アウター</option>
+                <option value="シューズ">シューズ</option>
+                <option value="小物">小物</option>
+              </select>
+            </div>
+            <div id="closetList"></div>
+          </div>
+        </section>
+
+        <!-- 3. スタイルブック -->
+        <section id="tab-stylebook">
+          <div class="magazine-banner">
+            <div>
+              <span class="magazine-issue">MY MONTHLY ISSUE</span>
+              <h2 class="magazine-heading">OOTD Style Book</h2>
+            </div>
+            <span style="font-size:1.3rem;">🎀</span>
+          </div>
+
+          <div class="card">
+            <div class="row-2">
+              <div>
+                <label class="input-label" for="monthFilter">月別アーカイブ</label>
+                <input type="month" id="monthFilter" />
+              </div>
+              <div>
+                <label class="input-label" for="favFilter">表示フィルター</label>
+                <select id="favFilter">
+                  <option value="all">すべてのコーデ</option>
+                  <option value="fav">♡ お気に入りのみ</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="section-label">♡ よく着た服ランキング</span>
+            <div id="rankingList"></div>
+          </div>
+
+          <div id="lookbookList"></div>
+        </section>
+      </main>
+
+      <div class="bottom-area">
+        <nav class="bottom-nav" aria-label="メインナビゲーション">
+          <button type="button" class="nav-btn active" data-tab="tab-record" data-title="今日のコーデ記録">
+            <span class="nav-icon">📸</span>
+            <span>コーデ記録</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="tab-closet" data-title="アイテム一覧">
+            <span class="nav-icon">👜</span>
+            <span>アイテム</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="tab-stylebook" data-title="スタイルブック">
+            <span class="nav-icon">📖</span>
+            <span>スタイルブック</span>
+          </button>
+        </nav>
+        <div class="home-indicator-wrap">
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ootd_josi_v1";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+      items: [
+        { id: "i1", name: "シアーカーディガン", category: "トップス", brand: "GRL", colorSize: "アイボリー / F" },
+        { id: "i2", name: "プリーツミニスカート", category: "ボトムス", brand: "GU", colorSize: "チャコール / M" },
+        { id: "i3", name: "厚底ローファー", category: "シューズ", brand: "ABC-MART", colorSize: "ブラック / 24.0" }
+      ],
+      outfits: []
+    };
+
+    let selectedItemIds = new Set();
+    let currentPhotoData = "";
+
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, "0");
+      const m = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("statusClock").textContent = `${h}:${m}`;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch (err) {
+        showToast("保存容量の上限に近づいています");
+        return false;
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("main section").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        document.getElementById("headerTitle").textContent = btn.dataset.title;
+        document.getElementById("appMain").scrollTop = 0;
+        renderAll();
+      });
+    });
+
+    // 予定クイックタグ
+    document.querySelectorAll("#scheduleChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const input = document.getElementById("schedule");
+        const val = chip.dataset.sched;
+        const parts = input.value.split(" / ").map((s) => s.trim()).filter(Boolean);
+        if (parts.includes(val)) {
+          input.value = parts.filter((p) => p !== val).join(" / ");
+          chip.classList.remove("selected");
+        } else {
+          parts.push(val);
+          input.value = parts.join(" / ");
+          chip.classList.add("selected");
+        }
+      });
+    });
+
+    const today = new Date().toISOString().slice(0, 10);
+    document.getElementById("outfitDate").value = today;
+    document.getElementById("monthFilter").value = today.slice(0, 7);
+
+    function resizeImage(file, maxWidth = 800, quality = 0.78) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("photoInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      currentPhotoData = await resizeImage(file);
+      const preview = document.getElementById("photoPreview");
+      preview.src = currentPhotoData;
+      preview.style.display = "block";
+    });
+
+    function renderItemPicker() {
+      const wrap = document.getElementById("itemPicker");
+      if (!state.items.length) {
+        wrap.innerHTML = `<span class="item-sub">先に「アイテム」タブから服を追加してください。</span>`;
+        return;
+      }
+      wrap.innerHTML = "";
+      state.items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (selectedItemIds.has(item.id) ? " selected" : "");
+        btn.textContent = `${item.name} (${item.category})`;
+        btn.addEventListener("click", () => {
+          if (selectedItemIds.has(item.id)) selectedItemIds.delete(item.id);
+          else selectedItemIds.add(item.id);
+          renderItemPicker();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    document.getElementById("outfitForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.outfits.unshift({
+        id: "o_" + Date.now(),
+        date: document.getElementById("outfitDate").value,
+        schedule: document.getElementById("schedule").value.trim(),
+        weather: document.getElementById("weather").value,
+        temp: document.getElementById("temp").value,
+        photoData: currentPhotoData,
+        itemIds: Array.from(selectedItemIds),
+        memo: document.getElementById("memo").value.trim(),
+        isFavorite: document.getElementById("isFav").checked
+      });
+      if (saveState()) {
+        e.target.reset();
+        document.getElementById("outfitDate").value = today;
+        document.querySelectorAll("#scheduleChips .chip").forEach((c) => c.classList.remove("selected"));
+        currentPhotoData = "";
+        document.getElementById("photoPreview").style.display = "none";
+        selectedItemIds.clear();
+        renderAll();
+        showToast("コーデを記録しました ♡");
+      }
+    });
+
+    document.getElementById("itemForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.items.unshift({
+        id: "i_" + Date.now(),
+        name: document.getElementById("itemName").value.trim(),
+        category: document.getElementById("itemCategory").value,
+        brand: document.getElementById("itemBrand").value.trim(),
+        colorSize: document.getElementById("itemColorSize").value.trim()
+      });
+      if (saveState()) {
+        e.target.reset();
+        renderAll();
+        showToast("アイテムを追加しました ♡");
+      }
+    });
+
+    window.deleteItem = function (id) {
+      state.items = state.items.filter((i) => i.id !== id);
+      selectedItemIds.delete(id);
+      saveState();
+      renderAll();
+    };
+
+    window.toggleFavorite = function (id) {
+      const target = state.outfits.find((o) => o.id === id);
+      if (target) {
+        target.isFavorite = !target.isFavorite;
+        saveState();
+        renderStylebook();
+      }
+    };
+
+    function renderCloset() {
+      const cat = document.getElementById("filterCategory").value;
+      const list = document.getElementById("closetList");
+      const items = cat === "すべて" ? state.items : state.items.filter((i) => i.category === cat);
+
+      if (!items.length) {
+        list.innerHTML = `<p class="item-sub">該当するアイテムはありません。</p>`;
+        return;
+      }
+
+      list.innerHTML = items.map((item) => `
+        <div class="closet-item">
+          <div>
+            <div><span class="cat-tag">${item.category}</span><strong>${item.name}</strong></div>
+            <div class="item-sub">${item.brand || "ブランド未設定"} ・ ${item.colorSize || "色・サイズ未設定"}</div>
+          </div>
+          <button type="button" class="del-btn" onclick="deleteItem('${item.id}')">削除</button>
+        </div>
+      `).join("");
+    }
+
+    function renderStylebook() {
+      const month = document.getElementById("monthFilter").value;
+      const onlyFav = document.getElementById("favFilter").value === "fav";
+
+      const wearCounts = {};
+      state.outfits.forEach((o) => {
+        (o.itemIds || []).forEach((id) => {
+          wearCounts[id] = (wearCounts[id] || 0) + 1;
+        });
+      });
+
+      const ranking = state.items
+        .map((item) => ({ ...item, count: wearCounts[item.id] || 0 }))
+        .filter((x) => x.count > 0)
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 5);
+
+      document.getElementById("rankingList").innerHTML = ranking.length
+        ? ranking.map((r, idx) => `
+            <div class="rank-row">
+              <div><span class="rank-num">${idx + 1}</span><strong>${r.name}</strong> <span class="item-sub">(${r.category})</span></div>
+              <strong>${r.count}回</strong>
+            </div>
+          `).join("")
+        : `<p class="item-sub">コーデ記録でアイテムを選ぶとランキングが集計されます。</p>`;
+
+      const filtered = state.outfits.filter((o) => {
+        const matchMonth = !month || (o.date && o.date.startsWith(month));
+        const matchFav = !onlyFav || o.isFavorite;
+        return matchMonth && matchFav;
+      });
+
+      const itemMap = Object.fromEntries(state.items.map((i) => [i.id, i]));
+      document.getElementById("lookbookList").innerHTML = filtered.length
+        ? filtered.map((o) => {
+            const wornNames = (o.itemIds || []).map((id) => itemMap[id]?.name).filter(Boolean);
+            return `
+              <article class="look-card">
+                ${o.photoData
+                  ? `<img class="look-photo" src="${o.photoData}" alt="${o.date}のコーデ" />`
+                  : `<div class="look-placeholder">NO PHOTO</div>`
+                }
+                <div class="look-content">
+                  <div class="look-head">
+                    <span class="look-date">${o.date}</span>
+                    <button type="button" class="heart-btn ${o.isFavorite ? "active" : ""}" onclick="toggleFavorite('${o.id}')" aria-label="お気に入り">♥</button>
+                  </div>
+                  <div class="look-meta">${o.weather}${o.temp !== "" ? ` / ${o.temp}℃` : ""}${o.schedule ? ` ・ ${o.schedule}` : ""}</div>
+                  ${wornNames.length ? `<div class="look-items">着用：${wornNames.join(" / ")}</div>` : ""}
+                  ${o.memo ? `<p class="look-memo">${o.memo}</p>` : ""}
+                </div>
+              </article>
+            `;
+          }).join("")
+        : `<div class="card"><p class="item-sub">条件に一致するコーデ記録がありません。</p></div>`;
+    }
+
+    document.getElementById("filterCategory").addEventListener("change", renderCloset);
+    document.getElementById("monthFilter").addEventListener("change", renderStylebook);
+    document.getElementById("favFilter").addEventListener("change", renderStylebook);
+
+    function renderAll() {
+      document.getElementById("outfitCountBadge").textContent = `${state.outfits.length} コーデ`;
+      renderItemPicker();
+      renderCloset();
+      renderStylebook();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
