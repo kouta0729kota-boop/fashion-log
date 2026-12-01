@@ -1,21 +1,13 @@
 <!DOCTYPE html>
 <html lang="ja">
-    <head>
-        
-            <meta charset="UTF-8" />
-            <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-            <meta name="theme-color" content="#fff8fa" />
-            <title>OOTD Diary - Smart Closet &amp; Lookbook</title>
-            <link rel="manifest" href="./manifest.json" />
-            <meta name="mobile-web-app-capable" content="yes" />
-            <meta name="apple-mobile-web-app-capable" content="yes" />
-            <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-            <meta name="apple-mobile-web-app-title" content="OOTD Diary" />
-            <link rel="apple-touch-icon" href="./56a12ff8-b080-48e2-ab94-3d665b5a5a42.png" />
-            <link rel="preconnect" href="https://fonts.googleapis.com" />
-            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-            <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
-          
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff8fa" />
+  <title>OOTD Diary - Closet &amp; Stylebook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --desk-bg: #f3e8ee;
@@ -30,6 +22,8 @@
       --accent-soft: #ffeaf0;
       --lavender-soft: #f4efff;
       --lavender-dark: #6b548c;
+      --mint-soft: #ebf8f3;
+      --mint-dark: #2f7a62;
       --border: #f1dfe7;
     }
 
@@ -47,17 +41,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 12px;
+      padding: 18px 12px;
     }
 
-    /* スマホモックアップ外枠 */
+    /* スマホ枠モックアップ */
     .phone-device {
       width: 393px;
       height: 832px;
-      max-height: calc(100dvh - 32px);
+      max-height: calc(100dvh - 28px);
       background: var(--bezel);
       border-radius: 52px;
-      padding: 13px;
+      padding: 12px;
       position: relative;
       box-shadow:
         0 28px 65px rgba(68, 42, 58, 0.22),
@@ -103,13 +97,13 @@
     }
 
     .status-bar {
-      height: 44px;
-      padding: 10px 24px 0;
+      height: 42px;
+      padding: 9px 24px 0;
       background: var(--phone-bg);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       position: relative;
       flex-shrink: 0;
@@ -119,10 +113,10 @@
     .dynamic-island {
       position: absolute;
       left: 50%;
-      top: 10px;
+      top: 9px;
       transform: translateX(-50%);
-      width: 106px;
-      height: 26px;
+      width: 104px;
+      height: 25px;
       background: #171318;
       border-radius: 999px;
       display: flex;
@@ -143,14 +137,14 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
     }
 
     .app-header {
-      background: rgba(255, 249, 251, 0.92);
+      background: rgba(255, 249, 251, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 18px 12px;
+      padding: 9px 16px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -159,7 +153,7 @@
     }
 
     .brand-sub {
-      font-size: 0.64rem;
+      font-size: 0.6rem;
       letter-spacing: 0.16em;
       color: var(--accent);
       font-weight: 700;
@@ -169,15 +163,31 @@
     .brand-title {
       margin: 1px 0 0;
       font-family: "Shippori Mincho", serif;
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .save-pill {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+      border: 1px solid #ccebe0;
     }
 
     .badge-count {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 4px 9px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent-dark);
@@ -187,7 +197,7 @@
     .app-main {
       flex: 1;
       overflow-y: auto;
-      padding: 14px 14px 24px;
+      padding: 12px 13px 22px;
       scrollbar-width: none;
     }
 
@@ -197,7 +207,7 @@
 
     section {
       display: none;
-      animation: softFade 0.22s ease;
+      animation: softFade 0.2s ease;
     }
 
     section.active {
@@ -205,25 +215,25 @@
     }
 
     @keyframes softFade {
-      from { opacity: 0; transform: translateY(5px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 15px;
-      margin-bottom: 13px;
-      box-shadow: 0 6px 20px rgba(224, 109, 136, 0.05);
+      border-radius: 20px;
+      padding: 13px;
+      margin-bottom: 11px;
+      box-shadow: 0 5px 16px rgba(224, 109, 136, 0.04);
     }
 
     .quick-bar {
       background: linear-gradient(135deg, #fff2f7 0%, #f5efff 100%);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 10px 13px;
-      margin-bottom: 12px;
+      border-radius: 16px;
+      padding: 8px 12px;
+      margin-bottom: 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -231,18 +241,18 @@
     }
 
     .section-label {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--accent-dark);
-      letter-spacing: 0.06em;
-      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
     .field {
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
 
     .field:last-child {
@@ -254,24 +264,27 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 4px;
+      gap: 4px;
     }
 
     label.input-label {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.71rem;
       color: var(--muted);
       font-weight: 700;
+      margin-bottom: 3px;
     }
 
     .mini-pill-btn {
       border: 1px solid #ffd6e2;
       background: var(--accent-soft);
       color: var(--accent-dark);
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       cursor: pointer;
+      line-height: 1.3;
     }
 
     input[type="text"],
@@ -282,10 +295,10 @@
     select,
     textarea {
       width: 100%;
-      padding: 10px 13px;
+      padding: 8px 11px;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      font-size: 0.88rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
       background: #fffcfd;
       color: var(--ink);
       font-family: inherit;
@@ -302,53 +315,53 @@
     .row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
+      gap: 8px;
     }
 
     .row-emoji {
       display: grid;
-      grid-template-columns: 74px 1fr;
-      gap: 8px;
+      grid-template-columns: 64px 1fr;
+      gap: 7px;
     }
 
     /* 写真エリア */
     .photo-box {
       border: 1.5px dashed #f2c9d5;
-      border-radius: 18px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 11px;
       text-align: center;
       background: linear-gradient(180deg, #fff8fa 0%, #fdf4ff 100%);
     }
 
     .photo-btn {
       display: inline-block;
-      padding: 9px 18px;
+      padding: 7px 14px;
       border-radius: 999px;
       background: linear-gradient(135deg, #e87993 0%, #d45b79 100%);
       color: #fff;
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(212, 91, 121, 0.25);
+      box-shadow: 0 3px 10px rgba(212, 91, 121, 0.22);
     }
 
     .preview-img {
       width: 100%;
       aspect-ratio: 3 / 4;
-      max-height: 280px;
+      max-height: 250px;
       object-fit: cover;
-      border-radius: 15px;
-      margin-top: 11px;
+      border-radius: 13px;
+      margin-top: 9px;
       display: none;
     }
 
-    /* 横スクロールタブ＆チップ */
+    /* 横スクロールタブ＆チップ（やや小ぶり設計） */
     .scroll-tabs {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 10px;
+      padding-bottom: 3px;
+      margin-bottom: 8px;
       scrollbar-width: none;
     }
 
@@ -359,134 +372,216 @@
     .chip-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
     }
 
     .chip {
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #fff9fb;
       color: var(--ink);
-      font-size: 0.77rem;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
+      line-height: 1.25;
     }
 
     .chip.sm {
-      padding: 4px 9px;
-      font-size: 0.7rem;
+      padding: 4px 8px;
+      font-size: 0.67rem;
     }
 
     .chip.selected {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
-      box-shadow: 0 3px 10px rgba(224, 109, 136, 0.24);
+      box-shadow: 0 2px 8px rgba(224, 109, 136, 0.22);
+    }
+
+    /* クローゼット選択カード（コーデ記録画面内） */
+    .picker-search {
+      padding: 6px 10px !important;
+      font-size: 0.78rem !important;
+      margin-bottom: 7px;
+    }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      max-height: 210px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .pick-item-card {
+      border: 1px solid var(--border);
+      background: #fffcfd;
+      border-radius: 12px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+
+    .pick-item-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .pick-thumb {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--lavender-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .pick-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pick-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pick-sub {
+      font-size: 0.62rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .fav-toggle {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 14px;
-      border-radius: 15px;
+      padding: 9px 12px;
+      border-radius: 13px;
       border: 1px solid #ffd6e2;
       background: var(--accent-soft);
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--accent-dark);
     }
 
     .fav-toggle input {
       accent-color: var(--accent);
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
     }
 
     .btn-primary {
       width: 100%;
-      padding: 12px;
+      padding: 10px 12px;
       border: none;
-      border-radius: 16px;
+      border-radius: 13px;
       background: linear-gradient(135deg, #e5738e 0%, #c9526f 100%);
       color: #fff;
-      font-size: 0.9rem;
+      font-size: 0.83rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(201, 82, 111, 0.25);
+      box-shadow: 0 4px 12px rgba(201, 82, 111, 0.22);
+      font-family: inherit;
+    }
+
+    .btn-primary.sm {
+      width: auto;
+      padding: 6px 11px;
+      font-size: 0.72rem;
+      border-radius: 999px;
     }
 
     .btn-soft {
-      padding: 6px 11px;
+      padding: 5px 9px;
       border: 1px solid #ffd6e2;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent-dark);
-      font-size: 0.73rem;
+      font-size: 0.68rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
+      font-family: inherit;
     }
 
     .btn-lavender {
-      padding: 6px 11px;
+      padding: 5px 9px;
       border: 1px solid #e3d7fb;
       border-radius: 999px;
       background: var(--lavender-soft);
       color: var(--lavender-dark);
-      font-size: 0.73rem;
+      font-size: 0.68rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
+      font-family: inherit;
     }
 
     .btn-outline {
-      padding: 6px 11px;
+      padding: 5px 9px;
       border: 1px solid var(--border);
       border-radius: 999px;
       background: #fff;
       color: var(--ink);
-      font-size: 0.73rem;
+      font-size: 0.68rem;
       font-weight: 700;
       cursor: pointer;
+      font-family: inherit;
     }
 
-    /* クローゼット */
+    /* クローゼット一覧 */
     .closet-summary {
       background: linear-gradient(135deg, #fff1f6 0%, #f5efff 100%);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 13px 15px;
-      margin-bottom: 13px;
+      border-radius: 18px;
+      padding: 11px 13px;
+      margin-bottom: 11px;
     }
 
     .summary-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .summary-stats {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 4px;
     }
 
     .stat-pill {
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--border);
       color: var(--ink);
     }
@@ -494,13 +589,13 @@
     .closet-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
     }
 
     .closet-card {
       background: #fffcfd;
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -525,50 +620,50 @@
     }
 
     .closet-emoji {
-      font-size: 2rem;
+      font-size: 1.85rem;
     }
 
     .wear-badge {
       position: absolute;
-      top: 7px;
-      right: 7px;
+      top: 6px;
+      right: 6px;
       background: rgba(255, 255, 255, 0.92);
       border: 1px solid #ffd6e2;
       color: var(--accent-dark);
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
     }
 
     .cat-badge-overlay {
       position: absolute;
-      top: 7px;
-      left: 7px;
+      top: 6px;
+      left: 6px;
       background: rgba(244, 239, 255, 0.94);
       color: var(--lavender-dark);
-      font-size: 0.64rem;
+      font-size: 0.61rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
     }
 
     .closet-card-body {
-      padding: 10px;
+      padding: 8px 9px 9px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       flex: 1;
     }
 
     .closet-name {
-      font-size: 0.83rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.25;
     }
 
     .item-sub {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       color: var(--muted);
       line-height: 1.35;
     }
@@ -576,26 +671,27 @@
     .closet-card-actions {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       margin-top: auto;
-      padding-top: 6px;
+      padding-top: 4px;
     }
 
     .closet-mini-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
     }
 
     .text-link-btn {
       border: none;
       background: none;
       color: var(--muted);
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       font-weight: 700;
       cursor: pointer;
       padding: 2px 4px;
+      font-family: inherit;
     }
 
     /* ランキング */
@@ -603,9 +699,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 0;
+      padding: 7px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
     }
 
     .rank-row:last-child {
@@ -616,24 +712,24 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent-dark);
       border: 1px solid #ffd6e2;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      margin-right: 8px;
+      margin-right: 7px;
     }
 
     /* スタイルブック */
     .magazine-banner {
       background: linear-gradient(135deg, #fff1f6 0%, #f6efff 100%);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px 16px;
-      margin-bottom: 13px;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -641,7 +737,7 @@
     }
 
     .magazine-issue {
-      font-size: 0.64rem;
+      font-size: 0.6rem;
       letter-spacing: 0.16em;
       color: var(--accent-dark);
       font-weight: 700;
@@ -649,9 +745,9 @@
     }
 
     .magazine-heading {
-      margin: 2px 0 0;
+      margin: 1px 0 0;
       font-family: "Shippori Mincho", serif;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
     }
 
@@ -662,20 +758,20 @@
       background: var(--lavender-soft);
       border: 1px solid #e2d5fa;
       color: var(--lavender-dark);
-      padding: 9px 13px;
-      border-radius: 14px;
-      font-size: 0.78rem;
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-size: 0.72rem;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .look-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 22px;
       overflow: hidden;
-      margin-bottom: 15px;
-      box-shadow: 0 8px 24px rgba(224, 109, 136, 0.06);
+      margin-bottom: 13px;
+      box-shadow: 0 7px 20px rgba(224, 109, 136, 0.05);
     }
 
     .look-photo {
@@ -688,18 +784,18 @@
 
     .look-placeholder {
       width: 100%;
-      height: 120px;
+      height: 110px;
       background: linear-gradient(135deg, #fff5f8 0%, #f7f2ff 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       letter-spacing: 0.1em;
     }
 
     .look-content {
-      padding: 14px 16px 16px;
+      padding: 12px 14px 14px;
     }
 
     .look-head {
@@ -711,17 +807,17 @@
 
     .look-date {
       font-family: "Shippori Mincho", serif;
-      font-size: 1.02rem;
+      font-size: 0.96rem;
       font-weight: 700;
     }
 
     .heart-btn {
       border: 1px solid var(--border);
       background: #fff9fb;
-      width: 35px;
-      height: 35px;
+      width: 32px;
+      height: 32px;
       border-radius: 999px;
-      font-size: 1rem;
+      font-size: 0.95rem;
       cursor: pointer;
       color: var(--muted);
       display: inline-flex;
@@ -736,86 +832,93 @@
     }
 
     .look-meta {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: var(--muted);
-      margin: 4px 0 10px;
+      margin: 3px 0 8px;
     }
 
-    .look-items {
-      font-size: 0.8rem;
-      color: var(--ink);
-      background: #fff7fa;
-      border: 1px solid #ffe4ec;
-      padding: 8px 11px;
-      border-radius: 12px;
+    .look-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
       margin-bottom: 8px;
     }
 
+    .style-tag-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      color: var(--lavender-dark);
+    }
+
+    .look-items {
+      font-size: 0.76rem;
+      color: var(--ink);
+      background: #fff7fa;
+      border: 1px solid #ffe4ec;
+      padding: 7px 10px;
+      border-radius: 11px;
+      margin-bottom: 7px;
+    }
+
     .look-memo {
-      margin: 0 0 12px;
-      font-size: 0.85rem;
-      line-height: 1.6;
+      margin: 0 0 10px;
+      font-size: 0.8rem;
+      line-height: 1.55;
     }
 
     .look-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding-top: 10px;
+      gap: 5px;
+      padding-top: 8px;
       border-top: 1px dashed var(--border);
       flex-wrap: wrap;
     }
 
-    /* カスタマイズ設定ページ */
-    .custom-chip-list {
+    /* カスタム設定リスト */
+    .custom-manage-list {
       display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 12px;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
-    .custom-chip-item {
-      display: inline-flex;
+    .custom-manage-row {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
-      padding: 6px 10px 6px 12px;
-      border-radius: 999px;
+      padding: 7px 10px;
+      border-radius: 13px;
       background: #fff9fb;
       border: 1px solid var(--border);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
     }
 
-    .custom-chip-del {
-      border: none;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      width: 19px;
-      height: 19px;
-      border-radius: 50%;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
+    .custom-row-btns {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 0;
+      gap: 4px;
     }
 
     .emoji-presets {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 6px;
+      gap: 4px;
+      margin-top: 5px;
     }
 
     .emoji-pick {
       border: 1px solid var(--border);
       background: #fff;
-      border-radius: 10px;
-      padding: 4px 8px;
-      font-size: 0.88rem;
+      border-radius: 9px;
+      padding: 3px 7px;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
@@ -829,7 +932,7 @@
     }
 
     .bottom-nav {
-      height: 58px;
+      height: 54px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
     }
@@ -838,7 +941,7 @@
       border: none;
       background: none;
       color: var(--muted);
-      font-size: 0.66rem;
+      font-size: 0.63rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -851,7 +954,7 @@
     }
 
     .nav-btn .nav-icon {
-      font-size: 1.08rem;
+      font-size: 1rem;
       line-height: 1;
     }
 
@@ -860,14 +963,14 @@
     }
 
     .home-indicator-wrap {
-      height: 18px;
+      height: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .home-indicator {
-      width: 126px;
+      width: 120px;
       height: 4px;
       border-radius: 999px;
       background: var(--ink);
@@ -883,7 +986,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 15px;
       z-index: 60;
     }
 
@@ -896,41 +999,41 @@
       max-height: 90%;
       overflow-y: auto;
       background: #fff;
-      border-radius: 26px;
-      padding: 16px;
+      border-radius: 24px;
+      padding: 15px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
     }
 
     .share-card-preview {
       width: 100%;
-      max-height: 390px;
+      max-height: 370px;
       object-fit: contain;
-      border-radius: 16px;
+      border-radius: 15px;
       border: 1px solid var(--border);
       background: #fff8fa;
-      margin: 10px 0 12px;
+      margin: 8px 0 10px;
     }
 
     .modal-btns {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 7px;
     }
 
     .toast {
       position: absolute;
-      top: 102px;
+      top: 98px;
       left: 50%;
       transform: translateX(-50%) translateY(-8px);
       background: var(--accent-dark);
       color: #fff;
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.22s ease;
+      transition: all 0.2s ease;
       z-index: 70;
       white-space: nowrap;
       box-shadow: 0 6px 18px rgba(201, 82, 111, 0.28);
@@ -986,7 +1089,10 @@
           <span class="brand-sub">DAILY OOTD DIARY</span>
           <h1 class="brand-title" id="headerTitle">今日のコーデ記録</h1>
         </div>
-        <span class="badge-count" id="outfitCountBadge">0 コーデ</span>
+        <div class="header-badges">
+          <span class="save-pill">保存中</span>
+          <span class="badge-count" id="outfitCountBadge">0 コーデ</span>
+        </div>
       </header>
 
       <div id="toast" class="toast">保存しました ♡</div>
@@ -996,8 +1102,8 @@
         <section id="tab-record" class="active">
           <div class="quick-bar" id="latestCopyBar" style="display:none;">
             <div>
-              <div style="font-size:0.68rem;font-weight:700;color:var(--accent-dark);">⚡ 直近の記録をベースに時短入力</div>
-              <div class="item-sub" id="latestCopySummary">前回のコーデを引き継ぎ</div>
+              <div style="font-size:0.65rem;font-weight:700;color:var(--accent-dark);">⚡ 直近の記録を引き継ぎ</div>
+              <div class="item-sub" id="latestCopySummary">前回のコーデをコピー</div>
             </div>
             <button type="button" class="btn-soft" id="applyLatestOutfitBtn">コピー入力</button>
           </div>
@@ -1007,7 +1113,7 @@
               <div class="photo-box">
                 <label for="photoInput" class="photo-btn">♡ 全身コーデ写真を選ぶ・撮る</label>
                 <input type="file" id="photoInput" accept="image/*" style="display:none;" />
-                <div class="item-sub">自動リサイズしてキレイに保存します</div>
+                <div class="item-sub">自動リサイズしてブラウザに保存</div>
                 <img id="photoPreview" class="preview-img" alt="コーデ写真プレビュー" />
               </div>
             </div>
@@ -1015,15 +1121,15 @@
             <div class="row-2 field">
               <div>
                 <div class="label-row">
-                  <label class="input-label" for="outfitDate">日付</label>
+                  <label class="input-label" style="margin:0;" for="outfitDate">日付</label>
                   <button type="button" class="mini-pill-btn" id="setTodayBtn">今日</button>
                 </div>
                 <input type="date" id="outfitDate" required />
               </div>
               <div>
                 <div class="label-row">
-                  <label class="input-label" for="temp">気温（℃）</label>
-                  <span style="display:flex;gap:3px;" id="tempPresets">
+                  <label class="input-label" style="margin:0;" for="temp">気温（℃）</label>
+                  <span style="display:flex;gap:2px;" id="tempPresets">
                     <button type="button" class="mini-pill-btn" data-temp="10">10°</button>
                     <button type="button" class="mini-pill-btn" data-temp="15">15°</button>
                     <button type="button" class="mini-pill-btn" data-temp="20">20°</button>
@@ -1045,15 +1151,24 @@
             </div>
 
             <div class="field">
-              <label class="input-label">予定（ワンタップ入力・設定で編集可）</label>
-              <div class="chip-wrap" style="margin-bottom:7px;" id="scheduleChips"></div>
-              <input type="text" id="schedule" placeholder="例：大学 / バイト" />
+              <label class="input-label">予定・シーンタグ（タップで選択）</label>
+              <div class="chip-wrap" style="margin-bottom:6px;" id="scheduleChips"></div>
+              <input type="text" id="schedule" placeholder="例：大学 / バイト（自由記入もOK）" />
             </div>
 
             <div class="field">
-              <label class="input-label">着たアイテムを選択（ジャンル別に絞り込み可）</label>
-              <div class="scroll-tabs" id="recordCategoryFilter" style="margin-bottom:8px;"></div>
-              <div id="itemPicker" class="chip-wrap"></div>
+              <label class="input-label">スタイル・気分タグ（カスタムから変更可）</label>
+              <div class="chip-wrap" id="styleTagChips"></div>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label class="input-label" style="margin:0;">クローゼットから着た服を選択</label>
+                <span class="item-sub" id="selectedItemCountLabel">0点選択中</span>
+              </div>
+              <div class="scroll-tabs" id="recordCategoryFilter" style="margin-bottom:6px;"></div>
+              <input type="search" class="picker-search" id="pickerSearchInput" placeholder="クローゼット内の服を検索..." />
+              <div id="itemPickerGrid" class="picker-grid"></div>
             </div>
 
             <div class="field">
@@ -1068,7 +1183,7 @@
               </label>
             </div>
 
-            <button type="submit" class="btn-primary">今日のコーデを記録する ♡</button>
+            <button type="submit" class="btn-primary">今日のコーデを保存する ♡</button>
           </form>
         </section>
 
@@ -1078,15 +1193,15 @@
             <div class="summary-top">
               <div>
                 <span class="magazine-issue">MY WARDROBE</span>
-                <strong style="font-size:0.95rem;" id="closetTotalLabel">手持ちアイテム 0点</strong>
+                <strong style="font-size:0.9rem;" id="closetTotalLabel">手持ちアイテム 0点</strong>
               </div>
-              <button type="button" class="btn-primary" id="openNewItemModalBtn" style="width:auto;padding:8px 14px;font-size:0.78rem;">＋ 服を登録</button>
+              <button type="button" class="btn-primary sm" id="openNewItemModalBtn">＋ 服を登録</button>
             </div>
             <div class="summary-stats" id="closetCategoryStats"></div>
           </div>
 
-          <div class="card" style="padding:12px 14px;">
-            <div class="field" style="margin-bottom:9px;">
+          <div class="card" style="padding:11px 12px;">
+            <div class="field" style="margin-bottom:8px;">
               <input type="search" id="closetSearchInput" placeholder="🔍 アイテム名・ブランド・色で検索" />
             </div>
             <div class="scroll-tabs" id="closetCategoryTabs" style="margin-bottom:0;"></div>
@@ -1095,7 +1210,7 @@
           <div id="closetGrid" class="closet-grid"></div>
         </section>
 
-        <!-- 3. スタイルブック -->
+        <!-- 3. スタイルブック（検索・絞り込み強化） -->
         <section id="tab-stylebook">
           <div class="magazine-banner">
             <div>
@@ -1107,30 +1222,41 @@
 
           <div id="itemFilterBanner" class="filter-banner" style="display:none;">
             <span id="itemFilterText">着用アイテムで絞り込み中</span>
-            <button type="button" class="btn-outline" id="clearItemFilterBtn" style="padding:4px 10px;">解除</button>
+            <button type="button" class="btn-outline" id="clearItemFilterBtn" style="padding:3px 9px;">解除</button>
           </div>
 
-          <div class="card">
-            <div class="row-2 field">
+          <div class="card" style="padding:12px;">
+            <div class="field" style="margin-bottom:8px;">
+              <input type="search" id="stylebookKeywordInput" placeholder="🔍 コーデ検索（メモ・予定・服の名前・ブランド）" />
+            </div>
+            <div class="row-2 field" style="margin-bottom:8px;">
               <div>
-                <label class="input-label" for="monthFilter">月別アーカイブ</label>
+                <label class="input-label" for="monthFilter">月別（空欄で全期間）</label>
                 <input type="month" id="monthFilter" />
               </div>
               <div>
-                <label class="input-label" for="favFilter">表示フィルター</label>
+                <label class="input-label" for="favFilter">お気に入り</label>
                 <select id="favFilter">
-                  <option value="all">すべてのコーデ</option>
+                  <option value="all">すべて</option>
                   <option value="fav">♡ お気に入りのみ</option>
                 </select>
               </div>
             </div>
-            <div>
+            <div class="field" style="margin-bottom:6px;">
               <label class="input-label">予定タグで絞り込み</label>
               <div class="scroll-tabs" id="stylebookScheduleFilter" style="margin-bottom:0;"></div>
             </div>
+            <div class="field" style="margin-bottom:6px;">
+              <label class="input-label">スタイル・気分タグで絞り込み</label>
+              <div class="scroll-tabs" id="stylebookTagFilter" style="margin-bottom:0;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:4px;">
+              <span class="item-sub" id="stylebookHitCount">0件ヒット</span>
+              <button type="button" class="text-link-btn" style="color:var(--accent-dark);" id="resetStylebookFiltersBtn">絞り込みをリセット</button>
+            </div>
           </div>
 
-          <div class="card">
+          <div class="card" style="padding:12px;">
             <span class="section-label">♡ よく着た服ランキング</span>
             <div id="rankingList"></div>
           </div>
@@ -1138,48 +1264,20 @@
           <div id="lookbookList"></div>
         </section>
 
-        <!-- 4. カスタマイズ＆バックアップ設定ページ -->
+        <!-- 4. カスタム設定＆バックアップ -->
         <section id="tab-settings">
           <div class="magazine-banner">
             <div>
               <span class="magazine-issue">CUSTOMIZE &amp; BACKUP</span>
-              <h2 class="magazine-heading">自分好みにカスタマイズ</h2>
+              <h2 class="magazine-heading">カスタム設定</h2>
             </div>
-            <span style="font-size:1.3rem;">🪄</span>
+            <span style="font-size:1.2rem;">🪄</span>
           </div>
 
+          <!-- 服の種類（ジャンル）のカスタマイズ -->
           <div class="card">
-            <span class="section-label">📅 予定のクイックボタン設定</span>
-            <p class="item-sub" style="margin:0 0 10px;">コーデ記録画面に並ぶワンタップ予定ボタンを追加・削除できます。</p>
-            <div id="customScheduleList" class="custom-chip-list"></div>
-
-            <form id="addScheduleBtnForm">
-              <div class="row-emoji field">
-                <div>
-                  <label class="input-label" for="newSchedEmoji">絵文字</label>
-                  <input type="text" id="newSchedEmoji" value="📚" maxlength="4" required />
-                </div>
-                <div>
-                  <label class="input-label" for="newSchedLabel">ボタン名</label>
-                  <input type="text" id="newSchedLabel" placeholder="例：ゼミ / ライブ / デート" required />
-                </div>
-              </div>
-              <div class="emoji-presets" style="margin-bottom:10px;">
-                <button type="button" class="emoji-pick" data-target="newSchedEmoji">📚</button>
-                <button type="button" class="emoji-pick" data-target="newSchedEmoji">🎤</button>
-                <button type="button" class="emoji-pick" data-target="newSchedEmoji">✈️</button>
-                <button type="button" class="emoji-pick" data-target="newSchedEmoji">🎀</button>
-                <button type="button" class="emoji-pick" data-target="newSchedEmoji">🍽️</button>
-                <button type="button" class="emoji-pick" data-target="newSchedEmoji">🏠</button>
-              </div>
-              <button type="submit" class="btn-primary" style="padding:10px;font-size:0.84rem;">＋ 予定ボタンを追加する</button>
-            </form>
-          </div>
-
-          <div class="card">
-            <span class="section-label">👗 アイテムのジャンル設定</span>
-            <p class="item-sub" style="margin:0 0 10px;">「ワンピース」「バッグ」「アクセサリー」など好みの分類を追加できます。</p>
-            <div id="customCategoryList" class="custom-chip-list"></div>
+            <span class="section-label">👗 服の種類（ジャンル）の変更・追加</span>
+            <div id="customCategoryList" class="custom-manage-list"></div>
 
             <form id="addCategoryBtnForm">
               <div class="row-emoji field">
@@ -1189,43 +1287,128 @@
                 </div>
                 <div>
                   <label class="input-label" for="newCatName">ジャンル名</label>
-                  <input type="text" id="newCatName" placeholder="例：ワンピース / バッグ" required />
+                  <input type="text" id="newCatName" placeholder="例：カーディガン / パーカー" required />
                 </div>
               </div>
-              <div class="emoji-presets" style="margin-bottom:10px;">
+              <div class="emoji-presets" style="margin-bottom:8px;">
                 <button type="button" class="emoji-pick" data-target="newCatEmoji">👗</button>
+                <button type="button" class="emoji-pick" data-target="newCatEmoji">👚</button>
+                <button type="button" class="emoji-pick" data-target="newCatEmoji">👖</button>
+                <button type="button" class="emoji-pick" data-target="newCatEmoji">🧥</button>
+                <button type="button" class="emoji-pick" data-target="newCatEmoji">👠</button>
                 <button type="button" class="emoji-pick" data-target="newCatEmoji">👜</button>
                 <button type="button" class="emoji-pick" data-target="newCatEmoji">💍</button>
                 <button type="button" class="emoji-pick" data-target="newCatEmoji">🧢</button>
-                <button type="button" class="emoji-pick" data-target="newCatEmoji">🧦</button>
-                <button type="button" class="emoji-pick" data-target="newCatEmoji">💄</button>
               </div>
-              <button type="submit" class="btn-primary" style="padding:10px;font-size:0.84rem;">＋ ジャンルを追加する</button>
+              <button type="submit" class="btn-primary">＋ 服のジャンルを追加</button>
             </form>
           </div>
 
+          <!-- 予定タグのカスタマイズ -->
           <div class="card">
-            <span class="section-label">💾 データ保存・バックアップ</span>
-            <p class="item-sub" style="margin:0 0 10px;">コーデ履歴やクローゼットをJSONファイルで保存・復元できます。</p>
-            <div class="modal-btns" style="margin-bottom:10px;">
-              <button type="button" class="btn-lavender" style="justify-content:center;padding:9px;" id="exportDataBtn">⬇ バックアップ保存</button>
-              <label class="btn-outline" style="text-align:center;padding:9px;cursor:pointer;">
+            <span class="section-label">📅 予定ボタンの変更・追加</span>
+            <div id="customScheduleList" class="custom-manage-list"></div>
+
+            <form id="addScheduleBtnForm">
+              <div class="row-emoji field">
+                <div>
+                  <label class="input-label" for="newSchedEmoji">絵文字</label>
+                  <input type="text" id="newSchedEmoji" value="📚" maxlength="4" required />
+                </div>
+                <div>
+                  <label class="input-label" for="newSchedLabel">予定名</label>
+                  <input type="text" id="newSchedLabel" placeholder="例：ゼミ / ライブ / デート" required />
+                </div>
+              </div>
+              <div class="emoji-presets" style="margin-bottom:8px;">
+                <button type="button" class="emoji-pick" data-target="newSchedEmoji">🎓</button>
+                <button type="button" class="emoji-pick" data-target="newSchedEmoji">💼</button>
+                <button type="button" class="emoji-pick" data-target="newSchedEmoji">☕</button>
+                <button type="button" class="emoji-pick" data-target="newSchedEmoji">📚</button>
+                <button type="button" class="emoji-pick" data-target="newSchedEmoji">🎤</button>
+                <button type="button" class="emoji-pick" data-target="newSchedEmoji">✈️</button>
+              </div>
+              <button type="submit" class="btn-primary">＋ 予定ボタンを追加</button>
+            </form>
+          </div>
+
+          <!-- タグのジャンル（スタイル・気分タグ）のカスタマイズ -->
+          <div class="card">
+            <span class="section-label">🏷️ スタイル・気分タグの変更・追加</span>
+            <div id="customStyleTagList" class="custom-manage-list"></div>
+
+            <form id="addStyleTagBtnForm">
+              <div class="row-emoji field">
+                <div>
+                  <label class="input-label" for="newTagEmoji">絵文字</label>
+                  <input type="text" id="newTagEmoji" value="✨" maxlength="4" required />
+                </div>
+                <div>
+                  <label class="input-label" for="newTagName">タグ名</label>
+                  <input type="text" id="newTagName" placeholder="例：韓国っぽ / 淡色 / きれいめ" required />
+                </div>
+              </div>
+              <div class="emoji-presets" style="margin-bottom:8px;">
+                <button type="button" class="emoji-pick" data-target="newTagEmoji">✨</button>
+                <button type="button" class="emoji-pick" data-target="newTagEmoji">🎀</button>
+                <button type="button" class="emoji-pick" data-target="newTagEmoji">🧸</button>
+                <button type="button" class="emoji-pick" data-target="newTagEmoji">🌿</button>
+                <button type="button" class="emoji-pick" data-target="newTagEmoji">🖤</button>
+                <button type="button" class="emoji-pick" data-target="newTagEmoji">🌧️</button>
+              </div>
+              <button type="submit" class="btn-primary">＋ スタイルタグを追加</button>
+            </form>
+          </div>
+
+          <!-- バックアップ＆リセット -->
+          <div class="card">
+            <span class="section-label">💾 保存データ管理</span>
+            <p class="item-sub" style="margin:0 0 8px;">記録と設定は自動保存されます。JSONで書き出し・復元も可能です。</p>
+            <div class="modal-btns" style="margin-bottom:8px;">
+              <button type="button" class="btn-lavender" style="justify-content:center;padding:8px;" id="exportDataBtn">⬇ バックアップ保存</button>
+              <label class="btn-outline" style="text-align:center;padding:8px;cursor:pointer;">
                 ⬆ 復元する
                 <input type="file" id="importDataInput" accept="application/json" style="display:none;" />
               </label>
             </div>
             <div style="text-align:center;">
-              <button type="button" class="text-link-btn" id="resetCustomButtonsBtn">ボタン設定を初期状態に戻す</button>
+              <button type="button" class="text-link-btn" id="resetCustomButtonsBtn">ジャンル・タグ設定を初期状態に戻す</button>
             </div>
           </div>
         </section>
       </main>
 
+      <!-- カスタム項目（ジャンル・予定・タグ）編集モーダル -->
+      <div class="modal-backdrop" id="customEditModal">
+        <div class="modal-sheet">
+          <span class="brand-sub">EDIT CUSTOM</span>
+          <h3 class="brand-title" style="font-size:0.98rem;margin-bottom:10px;">ボタン・ジャンルの変更</h3>
+          <form id="customEditForm">
+            <input type="hidden" id="editCustomType" value="" />
+            <input type="hidden" id="editCustomId" value="" />
+            <div class="row-emoji field">
+              <div>
+                <label class="input-label" for="editCustomEmoji">絵文字</label>
+                <input type="text" id="editCustomEmoji" maxlength="4" required />
+              </div>
+              <div>
+                <label class="input-label" for="editCustomName">名称</label>
+                <input type="text" id="editCustomName" required />
+              </div>
+            </div>
+            <div class="modal-btns" style="margin-top:10px;">
+              <button type="submit" class="btn-primary">変更を保存</button>
+              <button type="button" class="btn-outline" id="closeCustomEditModalBtn">キャンセル</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
       <!-- コーデ編集モーダル -->
       <div class="modal-backdrop" id="outfitEditModal">
         <div class="modal-sheet">
           <span class="brand-sub">EDIT OUTFIT</span>
-          <h3 class="brand-title" style="font-size:1rem;margin-bottom:10px;">コーデ記録を編集</h3>
+          <h3 class="brand-title" style="font-size:0.98rem;margin-bottom:10px;">コーデ記録を編集</h3>
           <form id="outfitEditForm">
             <input type="hidden" id="editOutfitId" value="" />
             <div class="row-2 field">
@@ -1248,9 +1431,9 @@
                 <input type="checkbox" id="editOutfitFav" />
               </label>
             </div>
-            <div class="modal-btns" style="margin-top:12px;">
-              <button type="submit" class="btn-primary" style="padding:11px;font-size:0.84rem;">更新する ♡</button>
-              <button type="button" class="btn-outline" id="closeOutfitEditModalBtn" style="padding:11px;font-size:0.84rem;">キャンセル</button>
+            <div class="modal-btns" style="margin-top:10px;">
+              <button type="submit" class="btn-primary">更新する ♡</button>
+              <button type="button" class="btn-outline" id="closeOutfitEditModalBtn">キャンセル</button>
             </div>
           </form>
         </div>
@@ -1260,7 +1443,7 @@
       <div class="modal-backdrop" id="itemModal">
         <div class="modal-sheet">
           <span class="brand-sub" id="itemModalSub">NEW WARDROBE ITEM</span>
-          <h3 class="brand-title" id="itemModalTitle" style="font-size:1rem;margin-bottom:10px;">クローゼットに服を追加</h3>
+          <h3 class="brand-title" id="itemModalTitle" style="font-size:0.98rem;margin-bottom:10px;">クローゼットに服を追加</h3>
           <form id="itemForm">
             <input type="hidden" id="editItemId" value="" />
             <div class="row-2 field">
@@ -1269,7 +1452,7 @@
                 <input type="text" id="itemName" placeholder="フリルカーディガン" required />
               </div>
               <div>
-                <label class="input-label" for="itemCategory">ジャンル</label>
+                <label class="input-label" for="itemCategory">服の種類</label>
                 <select id="itemCategory"></select>
               </div>
             </div>
@@ -1286,11 +1469,11 @@
             <div class="field">
               <label class="input-label" for="itemPhotoInput">アイテム写真（任意）</label>
               <input type="file" id="itemPhotoInput" accept="image/*" />
-              <img id="itemPhotoPreview" style="width:96px;height:96px;object-fit:cover;border-radius:14px;margin-top:8px;display:none;border:1px solid var(--border);" alt="アイテム写真プレビュー" />
+              <img id="itemPhotoPreview" style="width:84px;height:84px;object-fit:cover;border-radius:12px;margin-top:6px;display:none;border:1px solid var(--border);" alt="アイテム写真プレビュー" />
             </div>
-            <div class="modal-btns" style="margin-top:12px;">
-              <button type="submit" class="btn-primary" style="padding:11px;font-size:0.84rem;">保存する ♡</button>
-              <button type="button" class="btn-outline" id="closeItemModalBtn" style="padding:11px;font-size:0.84rem;">キャンセル</button>
+            <div class="modal-btns" style="margin-top:10px;">
+              <button type="submit" class="btn-primary">保存する ♡</button>
+              <button type="button" class="btn-outline" id="closeItemModalBtn">キャンセル</button>
             </div>
           </form>
         </div>
@@ -1300,13 +1483,13 @@
       <div class="modal-backdrop" id="shareModal">
         <div class="modal-sheet" style="text-align:center;">
           <span class="brand-sub">SHARE LOOKBOOK CARD</span>
-          <h3 class="brand-title" style="font-size:1rem;">雑誌風コーデカード完成 ♡</h3>
+          <h3 class="brand-title" style="font-size:0.98rem;">雑誌風コーデカード完成 ♡</h3>
           <img id="shareCardImg" class="share-card-preview" alt="シェア用ルックブック画像" />
           <div class="modal-btns">
-            <button type="button" class="btn-primary" id="nativeShareBtn" style="padding:11px;font-size:0.84rem;">SNS・LINEで送る</button>
-            <button type="button" class="btn-outline" id="downloadCardBtn" style="padding:11px;font-size:0.84rem;">画像を保存する</button>
+            <button type="button" class="btn-primary" id="nativeShareBtn">SNS・LINEで送る</button>
+            <button type="button" class="btn-outline" id="downloadCardBtn">画像を保存する</button>
           </div>
-          <button type="button" class="text-link-btn" id="closeModalBtn" style="margin-top:10px;">閉じる</button>
+          <button type="button" class="text-link-btn" id="closeModalBtn" style="margin-top:8px;">閉じる</button>
         </div>
       </div>
 
@@ -1324,7 +1507,7 @@
             <span class="nav-icon">📖</span>
             <span>スタイルブック</span>
           </button>
-          <button type="button" class="nav-btn" data-tab="tab-settings" data-title="ボタン設定">
+          <button type="button" class="nav-btn" data-tab="tab-settings" data-title="カスタム設定">
             <span class="nav-icon">⚙️</span>
             <span>カスタム</span>
           </button>
@@ -1337,7 +1520,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "ootd_josi_smart_v4";
+    const STORAGE_KEY = "ootd_josi_full_v5";
     const today = new Date().toISOString().slice(0, 10);
 
     const DEFAULT_SCHEDULE_BUTTONS = [
@@ -1350,27 +1533,45 @@
 
     const DEFAULT_CATEGORIES = [
       { id: "cat1", emoji: "👚", name: "トップス" },
-      { id: "cat2", emoji: "👖", name: "ボトムス" },
-      { id: "cat3", emoji: "🧥", name: "アウター" },
-      { id: "cat4", emoji: "👠", name: "シューズ" },
-      { id: "cat5", emoji: "👜", name: "小物" }
+      { id: "cat2", emoji: "👖", name: "パンツ" },
+      { id: "cat3", emoji: "🩰", name: "スカート" },
+      { id: "cat4", emoji: "👗", name: "ワンピース" },
+      { id: "cat5", emoji: "🧥", name: "アウター" },
+      { id: "cat6", emoji: "👠", name: "シューズ" },
+      { id: "cat7", emoji: "👜", name: "バッグ" },
+      { id: "cat8", emoji: "💍", name: "小物・アクセ" }
     ];
 
+    const DEFAULT_STYLE_TAGS = [
+      { id: "st1", emoji: "✨", name: "韓国っぽ" },
+      { id: "st2", emoji: "🧸", name: "淡色" },
+      { id: "st3", emoji: "🎀", name: "ガーリー" },
+      { id: "st4", emoji: "🌿", name: "カジュアル" },
+      { id: "st5", emoji: "🚶‍♀️", name: "動きやすい" }
+    ];
+
+    function cloneDefault(arr) {
+      return arr.map((x) => ({ ...x }));
+    }
+
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
-      scheduleButtons: structuredClone(DEFAULT_SCHEDULE_BUTTONS),
-      categories: structuredClone(DEFAULT_CATEGORIES),
+      scheduleButtons: cloneDefault(DEFAULT_SCHEDULE_BUTTONS),
+      categories: cloneDefault(DEFAULT_CATEGORIES),
+      styleTags: cloneDefault(DEFAULT_STYLE_TAGS),
       items: [
         { id: "i1", name: "シアーリボンカーディガン", category: "トップス", brand: "GRL", colorSize: "アイボリー / F", photo: "" },
-        { id: "i2", name: "プリーツミニスカート", category: "ボトムス", brand: "GU", colorSize: "チャコール / M", photo: "" },
+        { id: "i2", name: "プリーツミニスカート", category: "スカート", brand: "GU", colorSize: "チャコール / M", photo: "" },
         { id: "i3", name: "厚底ローファー", category: "シューズ", brand: "ABC-MART", colorSize: "ブラック / 24.0", photo: "" },
-        { id: "i4", name: "キルティングミニバッグ", category: "小物", brand: "NICE CLAUP", colorSize: "ピンクベージュ", photo: "" },
-        { id: "i5", name: "ショート丈ツイードジャケット", category: "アウター", brand: "MAJESTIC N", colorSize: "ホワイト / M", photo: "" }
+        { id: "i4", name: "キルティングミニバッグ", category: "バッグ", brand: "NICE CLAUP", colorSize: "ピンクベージュ", photo: "" },
+        { id: "i5", name: "ショート丈ツイードジャケット", category: "アウター", brand: "MAJESTIC N", colorSize: "ホワイト / M", photo: "" },
+        { id: "i6", name: "センタープレスワイドパンツ", category: "パンツ", brand: "UNIQLO", colorSize: "グレー / S", photo: "" }
       ],
       outfits: [
         {
           id: "o_sample_1",
           date: today,
           schedule: "大学 / カフェ",
+          styleTags: ["韓国っぽ", "淡色"],
           weather: "晴れ",
           temp: "17",
           photoData: "",
@@ -1381,14 +1582,22 @@
       ]
     };
 
+    if (!Array.isArray(state.styleTags)) {
+      state.styleTags = cloneDefault(DEFAULT_STYLE_TAGS);
+    }
+
     let selectedItemIds = new Set();
+    let selectedStyleTags = new Set();
     let currentPhotoData = "";
     let currentItemPhotoData = "";
     let currentRecordCategory = "すべて";
+    let pickerSearchKeyword = "";
     let currentClosetCategory = "すべて";
     let closetSearchKeyword = "";
     let stylebookItemFilterId = "";
     let stylebookScheduleFilter = "すべて";
+    let stylebookTagFilter = "すべて";
+    let stylebookKeyword = "";
     let generatedShareDataUrl = "";
 
     function getCategoryEmoji(catName) {
@@ -1410,7 +1619,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         return true;
       } catch (err) {
-        showToast("保存容量の上限に近づいています");
+        showToast("写真容量が大きく保存できません。別画像でお試しください");
         return false;
       }
     }
@@ -1419,7 +1628,7 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 1900);
+      setTimeout(() => el.classList.remove("show"), 1800);
     }
 
     function switchTab(tabId) {
@@ -1440,9 +1649,9 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    // 「今日」ボタン＆気温プリセット
+    // 日付・気温ショートカット
     document.getElementById("outfitDate").value = today;
-    document.getElementById("monthFilter").value = today.slice(0, 7);
+    document.getElementById("monthFilter").value = "";
 
     document.getElementById("setTodayBtn").addEventListener("click", () => {
       document.getElementById("outfitDate").value = today;
@@ -1455,7 +1664,7 @@
       });
     });
 
-    // 直近コーデのワンタップコピー入力
+    // 直近コーデ複製
     function applyOutfitToForm(outfit, asToday = true) {
       if (!outfit) return;
       if (asToday) document.getElementById("outfitDate").value = today;
@@ -1465,10 +1674,10 @@
       document.getElementById("memo").value = outfit.memo || "";
       document.getElementById("isFav").checked = !!outfit.isFavorite;
       selectedItemIds = new Set(outfit.itemIds || []);
-      renderScheduleChips();
-      renderItemPicker();
+      selectedStyleTags = new Set(outfit.styleTags || []);
+      renderAll();
       switchTab("tab-record");
-      showToast("コーデ内容をコピーしました ♡");
+      showToast("前回のコーデを引き継ぎました ♡");
     }
 
     window.duplicateOutfitToToday = function (id) {
@@ -1489,7 +1698,7 @@
       }
       bar.style.display = "flex";
       document.getElementById("latestCopySummary").textContent =
-        `${latest.date}${latest.schedule ? ` (${latest.schedule})` : ""} を引き継ぎ`;
+        `${latest.date}${latest.schedule ? ` (${latest.schedule})` : ""}`;
     }
 
     function renderScheduleChips() {
@@ -1519,7 +1728,24 @@
 
     document.getElementById("schedule").addEventListener("input", renderScheduleChips);
 
-    function resizeImage(file, maxWidth = 800, quality = 0.78) {
+    function renderStyleTagChips() {
+      const wrap = document.getElementById("styleTagChips");
+      wrap.innerHTML = "";
+      state.styleTags.forEach((tag) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (selectedStyleTags.has(tag.name) ? " selected" : "");
+        btn.textContent = `${tag.emoji} ${tag.name}`;
+        btn.addEventListener("click", () => {
+          if (selectedStyleTags.has(tag.name)) selectedStyleTags.delete(tag.name);
+          else selectedStyleTags.add(tag.name);
+          renderStyleTagChips();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function resizeImage(file, maxWidth = 760, quality = 0.75) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
@@ -1542,7 +1768,7 @@
     document.getElementById("photoInput").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      currentPhotoData = await resizeImage(file, 850, 0.8);
+      currentPhotoData = await resizeImage(file, 780, 0.76);
       const preview = document.getElementById("photoPreview");
       preview.src = currentPhotoData;
       preview.style.display = "block";
@@ -1551,19 +1777,26 @@
     document.getElementById("itemPhotoInput").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      currentItemPhotoData = await resizeImage(file, 420, 0.78);
+      currentItemPhotoData = await resizeImage(file, 360, 0.74);
       const prev = document.getElementById("itemPhotoPreview");
       prev.src = currentItemPhotoData;
       prev.style.display = "block";
     });
 
+    document.getElementById("pickerSearchInput").addEventListener("input", (e) => {
+      pickerSearchKeyword = e.target.value.trim().toLowerCase();
+      renderItemPicker();
+    });
+
     function renderItemPicker() {
+      document.getElementById("selectedItemCountLabel").textContent = `${selectedItemIds.size}点選択中`;
+
       const filterWrap = document.getElementById("recordCategoryFilter");
       const allCats = ["すべて", ...state.categories.map((c) => c.name)];
       if (!allCats.includes(currentRecordCategory)) currentRecordCategory = "すべて";
 
       filterWrap.innerHTML = allCats.map((catName) => `
-        <button type="button" class="chip ${currentRecordCategory === catName ? "selected" : ""}" data-rcat="${catName}">
+        <button type="button" class="chip sm ${currentRecordCategory === catName ? "selected" : ""}" data-rcat="${catName}">
           ${catName === "すべて" ? "すべて" : `${getCategoryEmoji(catName)} ${catName}`}
         </button>
       `).join("");
@@ -1575,27 +1808,42 @@
         });
       });
 
-      const wrap = document.getElementById("itemPicker");
-      const visibleItems = currentRecordCategory === "すべて"
-        ? state.items
-        : state.items.filter((i) => i.category === currentRecordCategory);
+      const grid = document.getElementById("itemPickerGrid");
+      const visibleItems = state.items.filter((item) => {
+        const matchCat = currentRecordCategory === "すべて" || item.category === currentRecordCategory;
+        const txt = `${item.name} ${item.brand || ""} ${item.colorSize || ""}`.toLowerCase();
+        const matchKey = !pickerSearchKeyword || txt.includes(pickerSearchKeyword);
+        return matchCat && matchKey;
+      });
 
       if (!visibleItems.length) {
-        wrap.innerHTML = `<span class="item-sub">該当するアイテムがありません。</span>`;
+        grid.innerHTML = `<div class="item-sub" style="grid-column:1 / -1;padding:6px 0;">該当するアイテムがありません。クローゼットから追加できます。</div>`;
         return;
       }
-      wrap.innerHTML = "";
-      visibleItems.forEach((item) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "chip" + (selectedItemIds.has(item.id) ? " selected" : "");
-        btn.textContent = `${getCategoryEmoji(item.category)} ${item.name}`;
-        btn.addEventListener("click", () => {
-          if (selectedItemIds.has(item.id)) selectedItemIds.delete(item.id);
-          else selectedItemIds.add(item.id);
+
+      grid.innerHTML = visibleItems.map((item) => {
+        const isSel = selectedItemIds.has(item.id);
+        return `
+          <button type="button" class="pick-item-card ${isSel ? "selected" : ""}" data-pickid="${item.id}">
+            ${item.photo
+              ? `<img class="pick-thumb" src="${item.photo}" alt="${item.name}" />`
+              : `<span class="pick-thumb">${getCategoryEmoji(item.category)}</span>`
+            }
+            <div class="pick-meta">
+              <div class="pick-name">${isSel ? "✓ " : ""}${item.name}</div>
+              <div class="pick-sub">${item.brand || item.category}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".pick-item-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const id = card.dataset.pickid;
+          if (selectedItemIds.has(id)) selectedItemIds.delete(id);
+          else selectedItemIds.add(id);
           renderItemPicker();
         });
-        wrap.appendChild(btn);
       });
     }
 
@@ -1605,6 +1853,7 @@
         id: "o_" + Date.now(),
         date: document.getElementById("outfitDate").value,
         schedule: document.getElementById("schedule").value.trim(),
+        styleTags: Array.from(selectedStyleTags),
         weather: document.getElementById("weather").value,
         temp: document.getElementById("temp").value,
         photoData: currentPhotoData,
@@ -1618,8 +1867,9 @@
         currentPhotoData = "";
         document.getElementById("photoPreview").style.display = "none";
         selectedItemIds.clear();
+        selectedStyleTags.clear();
         renderAll();
-        showToast("コーデを記録しました ♡");
+        showToast("コーデを保存しました ♡");
       }
     });
 
@@ -1736,7 +1986,7 @@
     window.pickForTodayOutfit = function (id) {
       selectedItemIds.add(id);
       switchTab("tab-record");
-      showToast("今日のコーデ候補に追加しました ♡");
+      showToast("今日のコーデに追加しました ♡");
     };
 
     window.viewOutfitsWithItem = function (id) {
@@ -1747,7 +1997,6 @@
 
     document.getElementById("clearItemFilterBtn").addEventListener("click", () => {
       stylebookItemFilterId = "";
-      document.getElementById("monthFilter").value = today.slice(0, 7);
       renderStylebook();
     });
 
@@ -1805,7 +2054,7 @@
       if (!allTabNames.includes(currentClosetCategory)) currentClosetCategory = "すべて";
 
       tabsWrap.innerHTML = allTabNames.map((catName) => `
-        <button type="button" class="chip ${currentClosetCategory === catName ? "selected" : ""}" data-cat="${catName}">
+        <button type="button" class="chip sm ${currentClosetCategory === catName ? "selected" : ""}" data-cat="${catName}">
           ${catName === "すべて" ? "すべて" : `${getCategoryEmoji(catName)} ${catName}`}
         </button>
       `).join("");
@@ -1866,35 +2115,98 @@
       }).join("");
     }
 
-    // カスタマイズ＆バックアップ設定
+    // カスタム設定ページ（ジャンル・予定ボタン・スタイルタグ）
     function renderSettings() {
-      const schedList = document.getElementById("customScheduleList");
-      schedList.innerHTML = state.scheduleButtons.map((sb) => `
-        <span class="custom-chip-item">
-          <span>${sb.emoji} ${sb.label}</span>
-          <button type="button" class="custom-chip-del" onclick="removeScheduleButton('${sb.id}')" aria-label="削除">×</button>
-        </span>
+      document.getElementById("customCategoryList").innerHTML = state.categories.map((cat) => `
+        <div class="custom-manage-row">
+          <span>${cat.emoji} ${cat.name}</span>
+          <div class="custom-row-btns">
+            <button type="button" class="btn-outline" onclick="openCustomEdit('category', '${cat.id}')">変更</button>
+            <button type="button" class="btn-soft" onclick="removeCategoryButton('${cat.id}')">削除</button>
+          </div>
+        </div>
       `).join("");
 
-      const catList = document.getElementById("customCategoryList");
-      catList.innerHTML = state.categories.map((cat) => `
-        <span class="custom-chip-item">
-          <span>${cat.emoji} ${cat.name}</span>
-          <button type="button" class="custom-chip-del" onclick="removeCategoryButton('${cat.id}')" aria-label="削除">×</button>
-        </span>
+      document.getElementById("customScheduleList").innerHTML = state.scheduleButtons.map((sb) => `
+        <div class="custom-manage-row">
+          <span>${sb.emoji} ${sb.label}</span>
+          <div class="custom-row-btns">
+            <button type="button" class="btn-outline" onclick="openCustomEdit('schedule', '${sb.id}')">変更</button>
+            <button type="button" class="btn-soft" onclick="removeScheduleButton('${sb.id}')">削除</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("customStyleTagList").innerHTML = state.styleTags.map((st) => `
+        <div class="custom-manage-row">
+          <span>${st.emoji} ${st.name}</span>
+          <div class="custom-row-btns">
+            <button type="button" class="btn-outline" onclick="openCustomEdit('styleTag', '${st.id}')">変更</button>
+            <button type="button" class="btn-soft" onclick="removeStyleTagButton('${st.id}')">削除</button>
+          </div>
+        </div>
       `).join("");
     }
 
-    window.removeScheduleButton = function (id) {
-      if (state.scheduleButtons.length <= 1) {
-        showToast("最低1つは残してください");
-        return;
-      }
-      state.scheduleButtons = state.scheduleButtons.filter((s) => s.id !== id);
-      saveState();
-      renderAll();
-      showToast("予定ボタンを削除しました");
+    window.openCustomEdit = function (type, id) {
+      let target = null;
+      if (type === "category") target = state.categories.find((c) => c.id === id);
+      if (type === "schedule") target = state.scheduleButtons.find((s) => s.id === id);
+      if (type === "styleTag") target = state.styleTags.find((t) => t.id === id);
+      if (!target) return;
+
+      document.getElementById("editCustomType").value = type;
+      document.getElementById("editCustomId").value = id;
+      document.getElementById("editCustomEmoji").value = target.emoji;
+      document.getElementById("editCustomName").value = type === "category" ? target.name : (type === "schedule" ? target.label : target.name);
+      document.getElementById("customEditModal").classList.add("open");
     };
+
+    document.getElementById("closeCustomEditModalBtn").addEventListener("click", () => {
+      document.getElementById("customEditModal").classList.remove("open");
+    });
+
+    document.getElementById("customEditForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const type = document.getElementById("editCustomType").value;
+      const id = document.getElementById("editCustomId").value;
+      const emoji = document.getElementById("editCustomEmoji").value.trim() || "✨";
+      const val = document.getElementById("editCustomName").value.trim();
+      if (!val) return;
+
+      if (type === "category") {
+        const item = state.categories.find((c) => c.id === id);
+        if (item) {
+          const oldName = item.name;
+          item.emoji = emoji;
+          item.name = val;
+          state.items.forEach((it) => { if (it.category === oldName) it.category = val; });
+        }
+      } else if (type === "schedule") {
+        const item = state.scheduleButtons.find((s) => s.id === id);
+        if (item) {
+          item.emoji = emoji;
+          item.label = val;
+        }
+      } else if (type === "styleTag") {
+        const item = state.styleTags.find((t) => t.id === id);
+        if (item) {
+          const oldName = item.name;
+          item.emoji = emoji;
+          item.name = val;
+          state.outfits.forEach((o) => {
+            if (Array.isArray(o.styleTags)) {
+              o.styleTags = o.styleTags.map((t) => (t === oldName ? val : t));
+            }
+          });
+        }
+      }
+
+      saveState();
+      document.getElementById("customEditModal").classList.remove("open");
+      renderAll();
+      showToast("変更を保存しました ♡");
+    });
 
     window.removeCategoryButton = function (id) {
       if (state.categories.length <= 1) {
@@ -1907,21 +2219,23 @@
       showToast("ジャンルを削除しました");
     };
 
-    document.getElementById("addScheduleBtnForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const emoji = document.getElementById("newSchedEmoji").value.trim() || "✨";
-      const label = document.getElementById("newSchedLabel").value.trim();
-      if (!label) return;
-      if (state.scheduleButtons.some((s) => s.label === label)) {
-        showToast("同じ名前のボタンがすでにあります");
+    window.removeScheduleButton = function (id) {
+      if (state.scheduleButtons.length <= 1) {
+        showToast("予定ボタンは最低1つ必要です");
         return;
       }
-      state.scheduleButtons.push({ id: "sb_" + Date.now(), emoji, label });
+      state.scheduleButtons = state.scheduleButtons.filter((s) => s.id !== id);
       saveState();
-      document.getElementById("newSchedLabel").value = "";
       renderAll();
-      showToast(`「${emoji} ${label}」を追加しました ♡`);
-    });
+      showToast("予定ボタンを削除しました");
+    };
+
+    window.removeStyleTagButton = function (id) {
+      state.styleTags = state.styleTags.filter((t) => t.id !== id);
+      saveState();
+      renderAll();
+      showToast("スタイルタグを削除しました");
+    };
 
     document.getElementById("addCategoryBtnForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1939,6 +2253,38 @@
       showToast(`「${emoji} ${name}」を追加しました ♡`);
     });
 
+    document.getElementById("addScheduleBtnForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const emoji = document.getElementById("newSchedEmoji").value.trim() || "✨";
+      const label = document.getElementById("newSchedLabel").value.trim();
+      if (!label) return;
+      if (state.scheduleButtons.some((s) => s.label === label)) {
+        showToast("同じ予定名がすでにあります");
+        return;
+      }
+      state.scheduleButtons.push({ id: "sb_" + Date.now(), emoji, label });
+      saveState();
+      document.getElementById("newSchedLabel").value = "";
+      renderAll();
+      showToast(`「${emoji} ${label}」を追加しました ♡`);
+    });
+
+    document.getElementById("addStyleTagBtnForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const emoji = document.getElementById("newTagEmoji").value.trim() || "✨";
+      const name = document.getElementById("newTagName").value.trim();
+      if (!name) return;
+      if (state.styleTags.some((t) => t.name === name)) {
+        showToast("同じタグ名がすでにあります");
+        return;
+      }
+      state.styleTags.push({ id: "st_" + Date.now(), emoji, name });
+      saveState();
+      document.getElementById("newTagName").value = "";
+      renderAll();
+      showToast(`「${emoji} ${name}」タグを追加しました ♡`);
+    });
+
     document.querySelectorAll(".emoji-pick").forEach((btn) => {
       btn.addEventListener("click", () => {
         const targetInput = document.getElementById(btn.dataset.target);
@@ -1947,13 +2293,15 @@
     });
 
     document.getElementById("resetCustomButtonsBtn").addEventListener("click", () => {
-      state.scheduleButtons = structuredClone(DEFAULT_SCHEDULE_BUTTONS);
-      state.categories = structuredClone(DEFAULT_CATEGORIES);
+      state.scheduleButtons = cloneDefault(DEFAULT_SCHEDULE_BUTTONS);
+      state.categories = cloneDefault(DEFAULT_CATEGORIES);
+      state.styleTags = cloneDefault(DEFAULT_STYLE_TAGS);
       saveState();
       renderAll();
-      showToast("ボタン設定を初期状態に戻しました");
+      showToast("ジャンル・タグ設定を初期状態に戻しました");
     });
 
+    // バックアップ保存＆復元
     document.getElementById("exportDataBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1974,8 +2322,9 @@
           const parsed = JSON.parse(ev.target.result);
           if (parsed && Array.isArray(parsed.items) && Array.isArray(parsed.outfits)) {
             state = {
-              scheduleButtons: Array.isArray(parsed.scheduleButtons) ? parsed.scheduleButtons : structuredClone(DEFAULT_SCHEDULE_BUTTONS),
-              categories: Array.isArray(parsed.categories) ? parsed.categories : structuredClone(DEFAULT_CATEGORIES),
+              scheduleButtons: Array.isArray(parsed.scheduleButtons) ? parsed.scheduleButtons : cloneDefault(DEFAULT_SCHEDULE_BUTTONS),
+              categories: Array.isArray(parsed.categories) ? parsed.categories : cloneDefault(DEFAULT_CATEGORIES),
+              styleTags: Array.isArray(parsed.styleTags) ? parsed.styleTags : cloneDefault(DEFAULT_STYLE_TAGS),
               items: parsed.items,
               outfits: parsed.outfits
             };
@@ -2005,12 +2354,13 @@
         .filter(Boolean)
         .join("\n");
 
+      const tagsText = (o.styleTags || []).map((t) => `#${t}`).join(" ");
       const shareText = [
         `🎀 Today's OOTD (${o.date})`,
         `${o.weather}${o.temp !== "" ? ` / ${o.temp}℃` : ""}${o.schedule ? ` ・ ${o.schedule}` : ""}`,
         itemsText ? `\n【着用アイテム】\n${itemsText}` : "",
         o.memo ? `\n💬 ${o.memo}` : "",
-        `\n#今日のコーデ #OOTD #大学生コーデ`
+        `\n#今日のコーデ #OOTD ${tagsText}`
       ].filter(Boolean).join("\n");
 
       if (navigator.share) {
@@ -2174,24 +2524,58 @@
       document.getElementById("shareModal").classList.remove("open");
     });
 
+    // スタイルブック（検索＆絞り込み）
+    document.getElementById("stylebookKeywordInput").addEventListener("input", (e) => {
+      stylebookKeyword = e.target.value.trim().toLowerCase();
+      renderStylebook();
+    });
+
+    document.getElementById("resetStylebookFiltersBtn").addEventListener("click", () => {
+      stylebookKeyword = "";
+      stylebookScheduleFilter = "すべて";
+      stylebookTagFilter = "すべて";
+      stylebookItemFilterId = "";
+      document.getElementById("stylebookKeywordInput").value = "";
+      document.getElementById("monthFilter").value = "";
+      document.getElementById("favFilter").value = "all";
+      renderStylebook();
+      showToast("絞り込みをリセットしました");
+    });
+
     function renderStylebook() {
       const month = document.getElementById("monthFilter").value;
       const onlyFav = document.getElementById("favFilter").value === "fav";
       const wearCounts = getWearCounts();
       const itemMap = Object.fromEntries(state.items.map((i) => [i.id, i]));
 
-      // 予定フィルタータブ
+      // 予定フィルター
       const schedFilterWrap = document.getElementById("stylebookScheduleFilter");
       const schedLabels = ["すべて", ...state.scheduleButtons.map((s) => s.label)];
       if (!schedLabels.includes(stylebookScheduleFilter)) stylebookScheduleFilter = "すべて";
       schedFilterWrap.innerHTML = schedLabels.map((lbl) => `
         <button type="button" class="chip sm ${stylebookScheduleFilter === lbl ? "selected" : ""}" data-sfilter="${lbl}">
-          ${lbl === "すべて" ? "予定：すべて" : lbl}
+          ${lbl === "すべて" ? "すべて" : lbl}
         </button>
       `).join("");
       schedFilterWrap.querySelectorAll(".chip").forEach((btn) => {
         btn.addEventListener("click", () => {
           stylebookScheduleFilter = btn.dataset.sfilter;
+          renderStylebook();
+        });
+      });
+
+      // スタイル・気分タグフィルター
+      const tagFilterWrap = document.getElementById("stylebookTagFilter");
+      const tagNames = ["すべて", ...state.styleTags.map((t) => t.name)];
+      if (!tagNames.includes(stylebookTagFilter)) stylebookTagFilter = "すべて";
+      tagFilterWrap.innerHTML = tagNames.map((tname) => `
+        <button type="button" class="chip sm ${stylebookTagFilter === tname ? "selected" : ""}" data-tfilter="${tname}">
+          ${tname === "すべて" ? "すべて" : `#${tname}`}
+        </button>
+      `).join("");
+      tagFilterWrap.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stylebookTagFilter = btn.dataset.tfilter;
           renderStylebook();
         });
       });
@@ -2224,12 +2608,24 @@
         const matchFav = !onlyFav || o.isFavorite;
         const matchItem = !stylebookItemFilterId || (o.itemIds || []).includes(stylebookItemFilterId);
         const matchSched = stylebookScheduleFilter === "すべて" || (o.schedule || "").includes(stylebookScheduleFilter);
-        return matchMonth && matchFav && matchItem && matchSched;
+        const matchTag = stylebookTagFilter === "すべて" || (Array.isArray(o.styleTags) && o.styleTags.includes(stylebookTagFilter));
+
+        const wornText = (o.itemIds || [])
+          .map((id) => `${itemMap[id]?.name || ""} ${itemMap[id]?.brand || ""}`)
+          .join(" ");
+        const tagsText = (o.styleTags || []).join(" ");
+        const searchBlob = `${o.date || ""} ${o.schedule || ""} ${o.memo || ""} ${wornText} ${tagsText}`.toLowerCase();
+        const matchKeyword = !stylebookKeyword || searchBlob.includes(stylebookKeyword);
+
+        return matchMonth && matchFav && matchItem && matchSched && matchTag && matchKeyword;
       });
+
+      document.getElementById("stylebookHitCount").textContent = `${filtered.length}件ヒット`;
 
       document.getElementById("lookbookList").innerHTML = filtered.length
         ? filtered.map((o) => {
             const wornNames = (o.itemIds || []).map((id) => itemMap[id]?.name).filter(Boolean);
+            const oTags = Array.isArray(o.styleTags) ? o.styleTags : [];
             return `
               <article class="look-card">
                 ${o.photoData
@@ -2242,10 +2638,11 @@
                     <button type="button" class="heart-btn ${o.isFavorite ? "active" : ""}" onclick="toggleFavorite('${o.id}')" aria-label="お気に入り">♥</button>
                   </div>
                   <div class="look-meta">${o.weather}${o.temp !== "" ? ` / ${o.temp}℃` : ""}${o.schedule ? ` ・ ${o.schedule}` : ""}</div>
+                  ${oTags.length ? `<div class="look-tags">${oTags.map((t) => `<span class="style-tag-badge">#${t}</span>`).join("")}</div>` : ""}
                   ${wornNames.length ? `<div class="look-items">着用：${wornNames.join(" / ")}</div>` : ""}
                   ${o.memo ? `<p class="look-memo">${o.memo}</p>` : ""}
                   <div class="look-actions">
-                    <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                    <div style="display:flex;gap:4px;flex-wrap:wrap;">
                       <button type="button" class="btn-soft" onclick="openShareCard('${o.id}')">✨ 画像シェア</button>
                       <button type="button" class="btn-outline" onclick="copyOutfitText('${o.id}')">📋 コピー</button>
                       <button type="button" class="btn-lavender" onclick="duplicateOutfitToToday('${o.id}')">⚡ 複製</button>
@@ -2269,6 +2666,7 @@
       document.getElementById("outfitCountBadge").textContent = `${state.outfits.length} コーデ`;
       renderLatestCopyBar();
       renderScheduleChips();
+      renderStyleTagChips();
       renderItemPicker();
       renderCloset();
       renderStylebook();
